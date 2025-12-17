@@ -117,12 +117,13 @@
         function mozgat() {
             let g = event.key;
             setKep(es, eo, "null")
-            if (g == 'w' && getKep(es - 1, eo) != "wall") es--;
-            if (g == 's' && getKep(es + 1, eo) != "wall") es++;
-            if (g == 'a' && getKep(es, eo - 1) != "wall") eo--;
-            if (g == 'd' && getKep(es, eo + 1) != "wall") eo++;
+            if (g == 'w' && getKep(es - 1, eo) != "wall" && getKep(es - 1, eo) != "door") es--;
+            if (g == 's' && getKep(es + 1, eo) != "wall" && getKep(es + 1, eo) != "door") es++;
+            if (g == 'a' && getKep(es, eo - 1) != "wall" && getKep(es, eo - 1) != "door") eo--;
+            if (g == 'd' && getKep(es, eo + 1) != "wall" && getKep(es, eo + 1) != "door") eo++;
             setKep(es, eo, "man")
             if (es == ks && eo == ko) setKep(as, ao, "exit")
+            if (es == as && eo == ao) start();
         }
     </script>
 </head>
