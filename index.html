@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
         body {
             background-color: darkslategrey;
         }
+
         #palya {
             width: 992px;
             height: 672px;
@@ -19,6 +21,13 @@
         }
     </style>
     <script>
+        let es;
+        let eo;
+        let ks = 0;
+        let ko = 0;
+        let ao = 30;
+        let as = 0;
+
         function start() {
             let html = "";
             for (let sor = 0; sor < 21; sor++) {
@@ -40,12 +49,12 @@
 
             let falak = [];
             for (let oszlop = 2; oszlop < 29; oszlop += 2) {
-                falak.push({dir: Math.floor(Math.random() * 2), pos:oszlop})
+                falak.push({ dir: Math.floor(Math.random() * 2), pos: oszlop })
             }
             for (let sor = 2; sor < 19; sor += 2) {
-                falak.push({dir: (Math.floor(Math.random() * 2) + 2), pos:sor})
+                falak.push({ dir: (Math.floor(Math.random() * 2) + 2), pos: sor })
             }
-            
+
             for (let i = 0; i < falak.length; i++) {
                 let randomIndex = Math.floor(Math.random() * falak.length);
                 let temp = falak[i]
@@ -62,7 +71,7 @@
                     for (let sor = 19; sor > 0; sor--) {
                         if (getKep(sor - 1, fal.pos) != "wall") setKep(sor, fal.pos, "wall")
                     }
-                } 
+                }
                 else if (fal.dir == 2) {
                     for (let oszlop = 1; oszlop < 30; oszlop++) {
                         if (getKep(fal.pos, oszlop + 1) != "wall") setKep(fal.pos, oszlop, "wall")
@@ -73,6 +82,27 @@
                     }
                 }
             }
+
+            eo = 1;
+            es = 0;
+            while (getKep(es, eo) == "wall") {
+                es = Math.floor(Math.random() * 19) + 1
+            }
+            setKep(es, eo, "man");
+            placeKeyRandomly();
+
+            while (getKep(as, ao - 1) == "wall") {
+                as = Math.floor(Math.random() * 19) + 1
+            }
+            setKep(as, ao, "door")
+        }
+
+        function placeKeyRandomly() {
+            while (getKep(ks, ko) == "wall") {
+                ks = Math.floor(Math.random() * 19) + 1
+                ko = Math.floor(Math.random() * 29) + 1
+            }
+            setKep(ks, ko, "key")
         }
 
         function setKep(sor, osz, kep) {
@@ -83,9 +113,22 @@
             let kep = document.getElementById(`${sor}x${osz}`).getAttribute("src")
             return kep.split("/")[1].split(".")[0];
         }
+
+        function mozgat() {
+            let g = event.key;
+            setKep(es, eo, "null")
+            if (g == 'w' && getKep(es - 1, eo) != "wall") es--;
+            if (g == 's' && getKep(es + 1, eo) != "wall") es++;
+            if (g == 'a' && getKep(es, eo - 1) != "wall") eo--;
+            if (g == 'd' && getKep(es, eo + 1) != "wall") eo++;
+            setKep(es, eo, "man")
+            if (es == ks && eo == ko) setKep(as, ao, "exit")
+        }
     </script>
 </head>
-<body onload="start()">
+
+<body onload="start()" onkeypress="mozgat()">
     <div id="palya"></div>
 </body>
+
 </html>
